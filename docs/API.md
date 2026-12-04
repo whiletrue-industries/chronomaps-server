@@ -1061,7 +1061,7 @@ ignore_cutoff: false        # true ingests a folder created before the cutoff
 batch_gap_seconds: 120      # a longer gap between scans starts a new author batch
 ratio: 0.53                 # target width/height
 ratio_tolerance: 0.10       # images further off than this are skipped
-max_uploads_per_run: 50     # remaining images are picked up on the next run
+max_uploads_per_run: 500    # remaining images (and any the run deadline cuts off) are picked up on the next run
 time_source: auto           # auto | client | server — which Dropbox timestamp is "scan time"
 rotate_landscape: off       # off | cw | ccw — rescue landscape scans by rotating them
 ```
