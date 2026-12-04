@@ -3,6 +3,8 @@ from openai import OpenAI
 
 EMBEDDING_DIMENSION = 3072
 EMBEDDING_MODEL = 'text-embedding-3-large'
+# Every chat/vision call (scan analysis, cluster and taxonomy naming) uses this.
+CHAT_MODEL = 'gpt-6.1-terra'
 
 
 # The vocabulary the analysis prompt emits ('preferred'/'prevent'/'uncertain')

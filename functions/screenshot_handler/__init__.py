@@ -3,6 +3,7 @@ from openai import OpenAI
 from firebase_admin import storage
 from pathlib import Path
 from config import OPENAI_KEY, CHRONOMAPS_API_URL, BUCKET_NAME, PRIVATE_KEY
+from shared import CHAT_MODEL
 from enhance_image import enhance_image as enhance_image_fn
 import os
 import base64
@@ -119,7 +120,7 @@ Consider them as truth (overriding any text you might extract from the image), u
  """ + json.dumps(user_metadata, indent=2)
 
     completion = client.chat.completions.create(
-        model="gpt-5.4",
+        model=CHAT_MODEL,
         messages=[
             {
                 "role": "user",

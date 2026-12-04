@@ -4,7 +4,7 @@ import re
 
 from openai import OpenAI
 
-from shared import EMBEDDING_MODEL
+from shared import CHAT_MODEL, EMBEDDING_MODEL
 
 TAXONOMY_COLLECTION = 'chronomaps_global'
 TAXONOMY_DOCUMENT = 'taxonomy'
@@ -20,7 +20,7 @@ def generate_slug(name):
 
 def _call_llm(client, prompt):
     completion = client.chat.completions.create(
-        model="gpt-5.4",
+        model=CHAT_MODEL,
         messages=[{"role": "user", "content": prompt}],
         response_format={"type": "json_object"}
     )

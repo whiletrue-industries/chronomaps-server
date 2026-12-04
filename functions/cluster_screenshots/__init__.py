@@ -28,6 +28,7 @@ from firebase_admin import storage
 from firebase_admin import firestore
 
 from config import OPENAI_KEY, CHRONOMAPS_API_URL, BUCKET_NAME
+from shared import CHAT_MODEL
 
 bucket = storage.bucket(name=BUCKET_NAME)
 db = firestore.client()
@@ -102,7 +103,7 @@ def extract_cluster_title(client, taglines, previous=None):
     prompt = EXTRACT_TITLE_INSTRUCTIONS.replace(':TAGLINES:', taglines).replace(':PREVIOUS:', previous)
 
     completion = client.chat.completions.create(
-        model="gpt-5.4",
+        model=CHAT_MODEL,
         messages=[
             {
                 "role": "user",

@@ -22,7 +22,7 @@ try:
 except ImportError:
     pass
 
-from shared import (use_item, EMBEDDING_DIMENSION,
+from shared import (use_item, EMBEDDING_DIMENSION, CHAT_MODEL,
                     resolve_favorable_future, resolve_plausibility)
 
 FONT = Path(__file__).with_name('SourceSans.ttf')
@@ -115,7 +115,7 @@ def infer_favorability(openai, description):
     Returns (favorable_future, plausibility) or (None, None) if unusable.
     """
     completion = openai.chat.completions.create(
-        model="gpt-5.4",
+        model=CHAT_MODEL,
         messages=[{
             'role': 'user',
             'content': INFER_FAVORABILITY_PROMPT.replace(':DESCRIPTION:', description),
